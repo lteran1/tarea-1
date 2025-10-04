@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Recomendación personalizada</h2>
+    <p id="recomendacion"></p>
+
+    <h3>Simula una conversación con la IA</h3>
+
+    <label for="pregunta">Selecciona una pregunta:</label>
+    <select id="pregunta">
+      <option value="">-- Elige una pregunta --</option>
+      <option value="ahorrar">¿Cómo puedo ahorrar si gano más de lo que gasto?</option>
+      <option value="ocio">¿Gasto mucho en entretenimiento, es malo?</option>
+      <option value="deudas">Tengo deudas, ¿qué debo hacer?</option>
+      <option value="viajar">¿Cómo puedo ahorrar para un viaje?</option>
+      <option value="no_puedo_ahorrar">Quiero ahorrar pero no puedo</option>
+      <option value="hijos">¿Cómo puedo ahorrar para mis hijos?</option>
+      <option value="estres">Estoy estresado por el dinero</option>
+      <option value="registro_gastos">¿Debo llevar registro de mis gastos?</option>
+      <option value="fondo_emergencia">¿Qué es un fondo de emergencia?</option>
+      <option value="ingresos_extra">¿Qué hago con ingresos extra?</option>
+    </select>
+
+    <button onclick="consultarIA()">Enviar</button>
+
+    <p><strong>Respuesta IA (simulada):</strong></p>
+    <div id="respuestaIA"></div>
+
+    <button onclick="window.history.back()">← Regresar</button>
+    <button onclick="window.location.href='index.html'">🏠 Página principal</button>
+  </div>
+
+  <script>
+    document.getElementById("recomendacion").textContent = localStorage.getItem("recomendacion");
+
+    function consultarIA() {
+      const valor = document.getElementById("pregunta").value;
+      const respuesta = document.getElementById("respuestaIA");
+
+      const respuestas = {
+        ahorrar: "Si tus ingresos son mayores que tus gastos, intenta ahorrar al menos un 20%. Comienza con lo que puedas y ve aumentando.",
+        ocio: "Si gastas más del 30% en entretenimiento, podrías reducir ese rubro para mejorar tu capacidad de ahorro.",
+        deudas: "Prioriza el pago de tus deudas, comenzando por las que tienen mayor interés.",
+        viajar: "Puedes planear tu viaje estimando cuánto necesitas y dividiéndolo entre los meses que tienes para ahorrar.",
+        no_puedo_ahorrar: "Revisa tus suscripciones o gastos pequeños. A menudo allí puedes encontrar oportunidades para ahorrar.",
+        hijos: "Considera iniciar un fondo educativo para tus hijos. Ahorra poco a poco, pero de forma constante.",
+        estres: "Tener estrés por dinero es común. Establece metas pequeñas y alcanzables, y lleva un presupuesto mensual.",
+        registro_gastos: "Sí, llevar registro de tus gastos es una gran herramienta para saber a dónde va tu dinero y tomar decisiones.",
+        fondo_emergencia: "Un fondo de emergencia debe cubrir al menos 3 meses de tus gastos. Es clave para tranquilidad financiera.",
+        ingresos_extra: "Ahorrar al menos el 50% de tus ingresos extra es ideal para avanzar en tus metas o fondo de emergencia."
+      };
+
+      if (valor && respuestas[valor]) {
+        respuesta.textContent = respuestas[valor];
+      } else {
+        respuesta.textContent = "Por favor, selecciona una pregunta válida.";
+      }
+    }
+  </script>
+</body>
+</html>
